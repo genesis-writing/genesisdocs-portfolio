@@ -1,0 +1,43 @@
+
+---
+import Navigation from "./Navigation.astro";
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-name" href="/">Genesis</a>
+    <Navigation />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding-block: var(--space-md);
+  }
+
+  .site-name {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+  }
+
+  @media (max-width: 640px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-block: var(--space-sm);
+    }
+  }
+</style>

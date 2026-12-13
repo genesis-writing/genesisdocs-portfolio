@@ -1,0 +1,73 @@
+
+---
+const navigation = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work/" },
+  { label: "Writing", href: "/writing/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
+];
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  return href === "/"
+    ? currentPath === "/"
+    : currentPath === href.slice(0, -1) ||
+      currentPath.startsWith(href);
+}
+---
+
+<nav aria-label="Primary navigation">
+  <ul>
+    {navigation.map(({ label, href }) => (
+      <li>
+        <a
+          href={href}
+          aria-current={isActive(href) ? "page" : undefined}
+        >
+          {label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  a[aria-current="page"] {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 640px) {
+    ul {
+      gap: var(--space-sm);
+    }
+  }
+</style>
