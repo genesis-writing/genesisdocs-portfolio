@@ -24,3 +24,8 @@ pnpm-debug.log*
 
 # JetBrains IDE settings
 .idea/
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
