@@ -5,20 +5,30 @@ import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
+  readingLayout?: boolean;
+  frontmatter?: {
+    title: string;
+    description?: string;
+    readingLayout?: boolean;
+  };
 }
 
-const { title, description } = Astro.props;
+const { frontmatter } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title;
+const description = Astro.props.description ?? frontmatter?.description;
+const readingLayout =
+  Astro.props.readingLayout ?? frontmatter?.readingLayout ?? false;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | Genesis</title>
+    <title>{title ? `${title} | Genesis Sorto` : "Genesis Sorto"}</title>
     {description && (
       <meta name="description" content={description} />
     )}
@@ -29,7 +39,13 @@ const { title, description } = Astro.props;
     <Header />
 
     <main id="main-content" class="container" tabindex="-1">
-      <slot />
+      {readingLayout ? (
+        <div class="reading-layout prose">
+          <slot />
+        </div>
+      ) : (
+        <slot />
+      )}
     </main>
 
     <Footer />

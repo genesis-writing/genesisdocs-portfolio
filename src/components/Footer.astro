@@ -5,7 +5,20 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p>&copy; {currentYear} Genesis.</p>
+    <p>&copy; {currentYear} Genesis Sorto</p>
+
+    <nav aria-label="Social links">
+      <ul class="social-links">
+        <li>
+          <a href="https://github.com/genesis-writing">GitHub</a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/genesis-sorto/">
+            LinkedIn
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </footer>
 
@@ -15,6 +28,11 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
     padding-block: var(--space-md);
     color: var(--color-muted);
     font-size: 0.875rem;
@@ -22,5 +40,19 @@ const currentYear = new Date().getFullYear();
 
   p {
     margin: 0;
+  }
+
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .social-links a {
+    display: inline-block;
+    padding-block: 0.25rem;
   }
 </style>

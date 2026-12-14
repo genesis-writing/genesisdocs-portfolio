@@ -1,12 +1,180 @@
 
 ---
+import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const kap = await getEntry("work", "kap");
+const crowrite = await getEntry("work", "crowrite");
+
+const recentArticles = (await getCollection("writing"))
+  .sort(
+    (a, b) =>
+      b.data.publishDate.getTime() - a.data.publishDate.getTime()
+  )
+  .slice(0, 3);
+
+const dateFormatter = new Intl.DateTimeFormat("en-CA", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
-<BaseLayout title="Writing">
-  <h1>Writing</h1>
-  <p class="lead">
-    Articles, reflections and technical experiments.
-  </p>
-  <p>Content will be added in a later implementation phase.</p>
+<BaseLayout
+  title="Home"
+  description="Genesis Sorto, Senior Technical Writer. Explore my work and writing on documentation engineering, knowledge systems, and AI workflows."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Genesis Sorto</h1>
+
+    <p class="hero-role">Senior Technical Writer</p>
+
+    <p class="hero-intro">
+      My love for technical writing has led me down quite a few
+      technical rabbit holes. These days, I'm particularly interested
+      in building documentation systems, improving workflows with AI,
+      and exploring how we organize and maintain knowledge.
+    </p>
+
+    <ul class="topic-list" aria-label="Areas of interest">
+      <li>Documentation engineering</li>
+      <li>Knowledge systems</li>
+      <li>AI workflows</li>
+    </ul>
+  </section>
+
+  <section class="home-section" aria-labelledby="work-heading">
+    <div class="section-heading">
+      <h2 id="work-heading">Selected work</h2>
+      <a href="/work/">All work &rarr;</a>
+    </div>
+
+    <div class="entry-list">
+      {kap && (
+        <article class="entry">
+          <h3>
+            <a href="/work/kap/">{kap.data.title}</a>
+          </h3>
+
+          <p class="content-meta">Technical documentation</p>
+        </article>
+      )}
+
+      {crowrite && (
+        <article class="entry">
+          <h3>
+            <a href="/work/crowrite/">{crowrite.data.title}</a>
+          </h3>
+
+          <p class="content-meta">Software development</p>
+        </article>
+      )}
+    </div>
+  </section>
+
+  <section class="home-section" aria-labelledby="writing-heading">
+    <div class="section-heading">
+      <h2 id="writing-heading">Recent writing</h2>
+      <a href="/writing/">All writing &rarr;</a>
+    </div>
+
+    <div class="entry-list">
+      {recentArticles.map((article) => (
+        <article class="entry">
+          <h3>
+            <a href={`/writing/${article.id}/`}>
+              {article.data.title}
+            </a>
+          </h3>
+
+          <p class="content-meta">
+            <time datetime={article.data.publishDate.toISOString()}>
+              {dateFormatter.format(article.data.publishDate)}
+            </time>
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--space-sm) var(--space-lg);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    margin: 0 0 var(--space-xs);
+  }
+
+  .hero-role {
+    font-size: 1.25rem;
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-intro {
+    max-width: 65ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-md) 0 0;
+  }
+
+  .topic-list li {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+    border-radius: 0.25rem;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8125rem;
+  }
+
+  .home-section {
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .home-section:last-child {
+    padding-bottom: 0;
+  }
+
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+  }
+
+  .section-heading h2 {
+    margin: 0;
+  }
+
+  .section-heading > a {
+    font-size: 0.875rem;
+  }
+
+  .entry-list {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .entry h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  .entry .content-meta {
+    margin: 0;
+  }
+</style>

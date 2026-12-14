@@ -1,12 +1,78 @@
 
 ---
+import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const kap = await getEntry("work", "kap");
+const crowrite = await getEntry("work", "crowrite");
 ---
 
-<BaseLayout title="Work">
+<BaseLayout
+  title="Work"
+  description="Selected technical documentation samples and software development projects by Genesis Sorto."
+>
   <h1>Work</h1>
+
   <p class="lead">
     Selected projects and documentation samples.
   </p>
-  <p>Content will be added in a later implementation phase.</p>
+
+  <div class="project-list">
+    {kap && (
+      <article class="project-preview">
+        <p class="eyebrow">Technical documentation</p>
+
+        <h2>
+          <a href="/work/kap/">{kap.data.title}</a>
+        </h2>
+
+        <p>{kap.data.description}</p>
+      </article>
+    )}
+
+    {crowrite && (
+      <article class="project-preview">
+        <p class="eyebrow">Software development</p>
+
+        <h2>
+          <a href="/work/crowrite/">{crowrite.data.title}</a>
+        </h2>
+
+        <p>{crowrite.data.description}</p>
+      </article>
+    )}
+  </div>
 </BaseLayout>
+
+<style>
+  .project-list {
+    max-width: 48rem;
+    margin-top: var(--space-lg);
+  }
+
+  .project-preview {
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-preview:first-child {
+    padding-top: 0;
+  }
+
+  .project-preview:last-child {
+    border-bottom: none;
+  }
+
+  .project-preview .eyebrow {
+    color: var(--color-muted);
+  }
+
+  .project-preview h2 {
+    margin: 0 0 var(--space-xs);
+    font-size: 1.25rem;
+  }
+
+  .project-preview p:last-child {
+    margin-bottom: 0;
+  }
+</style>

@@ -1,12 +1,80 @@
 
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const articles = (await getCollection("writing")).sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+
+const dateFormatter = new Intl.DateTimeFormat("en-CA", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 ---
 
-<BaseLayout title="Writing">
+<BaseLayout
+  title="Writing"
+  description="Articles, reflections, and technical experiments."
+>
   <h1>Writing</h1>
+
   <p class="lead">
-    Articles, reflections and technical experiments.
+    Articles, reflections, and technical experiments.
   </p>
-  <p>Content will be added in a later implementation phase.</p>
+
+  <div class="article-list">
+    {articles.map((article) => (
+      <article class="article-preview">
+        <p class="eyebrow">{article.data.category}</p>
+
+        <h2>
+          <a href={`/writing/${article.id}/`}>
+            {article.data.title}
+          </a>
+        </h2>
+
+        <p>{article.data.description}</p>
+
+        <p class="content-meta">
+          <time datetime={article.data.publishDate.toISOString()}>
+            {dateFormatter.format(article.data.publishDate)}
+          </time>
+        </p>
+      </article>
+    ))}
+  </div>
 </BaseLayout>
+
+<style>
+  .article-list {
+    max-width: 48rem;
+    margin-top: var(--space-lg);
+  }
+
+  .article-preview {
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .article-preview:first-child {
+    padding-top: 0;
+  }
+
+  .article-preview:last-child {
+    border-bottom: none;
+  }
+
+  .article-preview .eyebrow {
+    color: var(--color-muted);
+  }
+
+  .article-preview h2 {
+    margin: 0 0 var(--space-xs);
+    font-size: 1.25rem;
+  }
+
+  .article-preview .content-meta {
+    margin-bottom: 0;
+  }
+</style>

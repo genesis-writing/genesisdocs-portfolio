@@ -1,0 +1,21 @@
+
+---
+import { getEntry, render } from "astro:content";
+import DocumentationLayout from "../../layouts/DocumentationLayout.astro";
+
+const entry = await getEntry("work", "kap");
+
+if (!entry) {
+  throw new Error("Kap documentation entry not found.");
+}
+
+const { Content } = await render(entry);
+---
+
+<DocumentationLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  product={entry.data.product}
+>
+  <Content />
+</DocumentationLayout>

@@ -8,13 +8,19 @@ const navigation = [
   { label: "Contact", href: "/contact/" },
 ];
 
-const currentPath = Astro.url.pathname;
+function normalizePath(path: string): string {
+  return path.replace(/\/+$/, "") || "/";
+}
+
+const currentPath = normalizePath(Astro.url.pathname);
+
+function isCurrentPage(href: string): boolean {
+  return currentPath === normalizePath(href);
+}
 
 function isActive(href: string): boolean {
-  return href === "/"
-    ? currentPath === "/"
-    : currentPath === href.slice(0, -1) ||
-      currentPath.startsWith(href);
+  return isCurrentPage(href) ||
+    (href !== "/" && currentPath.startsWith(href));
 }
 ---
 
@@ -24,7 +30,8 @@ function isActive(href: string): boolean {
       <li>
         <a
           href={href}
-          aria-current={isActive(href) ? "page" : undefined}
+          class:list={{ active: isActive(href) }}
+          aria-current={isCurrentPage(href) ? "page" : undefined}
         >
           {label}
         </a>
@@ -32,7 +39,6 @@ function isActive(href: string): boolean {
     ))}
   </ul>
 </nav>
-
 
 <style>
   ul {
@@ -59,7 +65,7 @@ function isActive(href: string): boolean {
     text-decoration: underline;
   }
 
-  a[aria-current="page"] {
+  a.active {
     color: var(--color-accent);
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -67,7 +73,7 @@ function isActive(href: string): boolean {
 
   @media (max-width: 640px) {
     ul {
-      gap: var(--space-sm);
+      gap: var(--space-xs) var(--space-sm);
     }
   }
 </style>

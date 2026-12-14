@@ -1,0 +1,34 @@
+
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const writing = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/writing",
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    publishDate: z.coerce.date(),
+    category: z.string(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+const work = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/work",
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    product: z.string().optional(),
+    projectType: z.string().optional(),
+    technologies: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { writing, work };
