@@ -1,12 +1,35 @@
-
 ---
 import Navigation from "./Navigation.astro";
+import ThemeSelector from "./ThemeSelector.astro";
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-name" href="/">Genesis Sorto</a>
-    <Navigation />
+    <a class="site-brand" href="/">
+      <span class="brand-emblem" aria-hidden="true">
+        <img
+          class="emblem-light"
+          src="/brand/logos/emblem-light.svg"
+          alt=""
+          width="36"
+          height="36"
+        />
+        <img
+          class="emblem-dark"
+          src="/brand/logos/emblem-dark.svg"
+          alt=""
+          width="36"
+          height="36"
+        />
+      </span>
+
+      <span class="brand-name">Genesis Docs</span>
+    </a>
+
+    <div class="header-controls">
+      <Navigation />
+      <ThemeSelector />
+    </div>
   </div>
 </header>
 
@@ -25,24 +48,74 @@ import Navigation from "./Navigation.astro";
     padding-block: var(--space-sm);
   }
 
-  .site-name {
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
     color: var(--color-text);
-    font-size: 1.125rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
     text-decoration: none;
   }
 
-  .site-name:hover {
+  .site-brand:hover {
     color: var(--color-accent);
-    text-decoration: underline;
+  }
+
+  .brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .brand-emblem {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .brand-emblem img {
+    display: block;
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-emblem .emblem-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .emblem-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .emblem-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .emblem-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .emblem-dark {
+      display: block;
+    }
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
   }
 
   @media (max-width: 640px) {
     .header-inner {
       flex-direction: column;
       align-items: flex-start;
-      gap: var(--space-xs);
+    }
+
+    .header-controls {
+      width: 100%;
+      gap: var(--space-sm);
     }
   }
 </style>

@@ -1,4 +1,3 @@
-
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -20,18 +19,66 @@ const title = Astro.props.title ?? frontmatter?.title;
 const description = Astro.props.description ?? frontmatter?.description;
 const readingLayout =
   Astro.props.readingLayout ?? frontmatter?.readingLayout ?? false;
+
+const siteName = "Genesis Docs";
+const siteUrl = "https://genesisdocs.genesis-writing4fun.workers.dev";
+
+const pageTitle = title ? `${title} | Genesis Sorto` : "Genesis Sorto";
+const pageDescription =
+  description ??
+  "Portfolio of Genesis Sorto, Senior Technical Writer.";
+
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const socialImage = new URL("/brand/social/default.png", siteUrl).href;
+const socialImageAlt =
+  "Genesis Docs — Genesis Sorto, Senior Technical Writer, with a planetary emblem.";
 ---
 
 <!doctype html>
 <html lang="en-CA">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("genesisdocs-theme");
+
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      } catch {
+        // Fall back to the system colour preference.
+      }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title ? `${title} | Genesis Sorto` : "Genesis Sorto"}</title>
-    {description && (
-      <meta name="description" content={description} />
-    )}
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+
+    <!-- Twitter/X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

@@ -1,0 +1,74 @@
+<div class="theme-selector" hidden>
+  <label for="theme-preference">Theme</label>
+
+  <select id="theme-preference">
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>
+
+<script>
+  const selector = document.querySelector<HTMLSelectElement>(
+    "#theme-preference"
+  );
+
+  if (selector) {
+    const root = document.documentElement;
+    const storageKey = "genesisdocs-theme";
+
+    selector.value = root.dataset.theme || "system";
+
+    selector.addEventListener("change", () => {
+      const preference = selector.value;
+
+      if (preference === "light" || preference === "dark") {
+        root.dataset.theme = preference;
+      } else {
+        root.removeAttribute("data-theme");
+      }
+
+      try {
+        if (preference === "system") {
+          localStorage.removeItem(storageKey);
+        } else {
+          localStorage.setItem(storageKey, preference);
+        }
+      } catch {
+        // Theme switching remains available without storage.
+      }
+    });
+
+    selector.closest(".theme-selector")?.removeAttribute("hidden");
+  }
+</script>
+
+<style>
+  .theme-selector:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  label {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+  }
+
+  select {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-muted);
+    border-radius: 0.375rem;
+    padding: 0.375rem 0.5rem;
+    cursor: pointer;
+  }
+
+  select:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+</style>

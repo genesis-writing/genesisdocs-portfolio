@@ -1,4 +1,3 @@
-
 ---
 import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -24,22 +23,41 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
   description="Genesis Sorto, Senior Technical Writer. Explore my work and writing on documentation engineering, knowledge systems, and AI workflows."
 >
   <section class="hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">Genesis Sorto</h1>
+    <div class="hero-content">
+      <h1 id="hero-title">Genesis Sorto</h1>
 
-    <p class="hero-role">Senior Technical Writer</p>
+      <p class="hero-role">Senior Technical Writer</p>
 
-    <p class="hero-intro">
-      My love for technical writing has led me down quite a few
-      technical rabbit holes. These days, I'm particularly interested
-      in building documentation systems, improving workflows with AI,
-      and exploring how we organize and maintain knowledge.
-    </p>
+      <p class="hero-intro">
+        My love for technical writing has led me down quite a few
+        technical rabbit holes. These days, I'm particularly interested
+        in building documentation systems, improving workflows with AI,
+        and exploring how we organize and maintain knowledge.
+      </p>
 
-    <ul class="topic-list" aria-label="Areas of interest">
-      <li>Documentation engineering</li>
-      <li>Knowledge systems</li>
-      <li>AI workflows</li>
-    </ul>
+      <ul class="topic-list" aria-label="Areas of interest">
+        <li>Documentation engineering</li>
+        <li>Knowledge systems</li>
+        <li>AI workflows</li>
+      </ul>
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <img
+        class="planet-light"
+        src="/brand/illustrations/planet-light.svg"
+        alt=""
+        width="320"
+        height="300"
+      />
+      <img
+        class="planet-dark"
+        src="/brand/illustrations/planet-dark.svg"
+        alt=""
+        width="320"
+        height="300"
+      />
+    </div>
   </section>
 
   <section class="home-section" aria-labelledby="work-heading">
@@ -99,7 +117,15 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
 <style>
   .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
     padding-block: var(--space-sm) var(--space-lg);
+  }
+
+  .hero-content {
+    min-width: 0;
   }
 
   .hero h1 {
@@ -116,8 +142,43 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
   .hero-intro {
     max-width: 65ch;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.75;
+  }
+
+  .hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-illustration img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .hero-illustration .planet-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .planet-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .planet-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .planet-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .planet-dark {
+      display: block;
+    }
   }
 
   .topic-list {
@@ -176,5 +237,16 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
   .entry .content-meta {
     margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .hero-illustration img {
+      max-width: 220px;
+    }
   }
 </style>
