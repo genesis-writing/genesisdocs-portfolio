@@ -79,3 +79,27 @@ SOFTWARE.
 """
 
 ```
+
+## Fonts
+
+Genesis Docs uses the following self-hosted open-source fonts.
+
+### Space Grotesk
+
+- Author: Florian Karsten
+- Licence: SIL Open Font License 1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/spacegrotesk
+- Licence file: `public/fonts/space-grotesk/OFL.txt`
+
+### Source Sans 3
+
+- Author: Adobe
+- Licence: SIL Open Font License 1.1
+- Source: https://github.com/google/fonts/tree/main/ofl/sourcesans3
+- Licence file: `public/fonts/source-sans-3/OFL.txt`
+
+The original TrueType variable fonts were converted to WOFF2 using
+FontTools 4.69.1 for web delivery. No glyph subsetting or intentional
+changes to the typeface designs were made.
+
+Both font families are served locally without external font service requests.

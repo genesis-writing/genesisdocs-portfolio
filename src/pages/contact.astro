@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Contact"
+  description="Connect with Genesis Sorto on LinkedIn and GitHub."
+>
+  <section class="contact-layout" aria-labelledby="contact-title">
+    <div class="contact-content">
+      <h1 id="contact-title">Contact</h1>
+
+      <p class="contact-intro">
+        Want to get in touch or chat about technical writing,
+        documentation systems, or AI? Feel free to connect with me!
+      </p>
+
+      <div class="contact-links">
+        <div class="contact-link">
+          <h2>
+            <a href="https://www.linkedin.com/in/genesis-sorto/">
+              LinkedIn
+            </a>
+          </h2>
+
+          <p>Connect with me professionally.</p>
+        </div>
+
+        <div class="contact-link">
+          <h2>
+            <a href="https://github.com/genesis-writing">
+              GitHub
+            </a>
+          </h2>
+
+          <p>Check out my public repositories and projects.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-illustration" aria-hidden="true">
+      <img
+        class="steggy-light"
+        src="/brand/illustrations/steggy-contact-light.svg"
+        alt=""
+        width="420"
+        height="250"
+      />
+      <img
+        class="steggy-dark"
+        src="/brand/illustrations/steggy-contact-dark.svg"
+        alt=""
+        width="420"
+        height="250"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-lg);
+    padding-block: var(--space-sm) var(--space-lg);
+  }
+
+  .contact-content {
+    min-width: 0;
+  }
+
+  .contact-intro {
+    max-width: 60ch;
+    font-size: 1.125rem;
+    line-height: 1.75;
+  }
+
+  .contact-links {
+    display: grid;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .contact-link {
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-md);
+  }
+
+  .contact-link h2 {
+    margin: 0 0 var(--space-xs);
+    font-size: 1.25rem;
+  }
+
+  .contact-link p {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .contact-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-illustration img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+  }
+
+  .contact-illustration .steggy-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .steggy-light {
+    display: none;
+  }
+
+  :global(:root[data-theme="dark"]) .steggy-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .steggy-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .steggy-dark {
+      display: block;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .contact-illustration img {
+      max-width: 320px;
+    }
+  }
+</style>

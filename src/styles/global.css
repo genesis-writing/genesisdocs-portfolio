@@ -1,30 +1,76 @@
+@import "./fonts.css";
 
 /* Design tokens */
 
 :root {
   color-scheme: light;
 
-  --color-background: #f8fafc;
+  /* Brand palette */
+  --brand-deep-space: #182b49;
+  --brand-orbit-blue: #345d9d;
+  --brand-moon-dust: #aec9ef;
+  --brand-stardust: #fff8f1;
+  --brand-solar-coral: #f4a18b;
+
+  /* Semantic colours — light theme */
+  --color-background: var(--brand-stardust);
   --color-surface: #ffffff;
-  --color-text: #182230;
-  --color-muted: #526174;
-  --color-accent: #0369a1;
-  --color-accent-hover: #075985;
-  --color-accent-soft: #e0f2fe;
-  --color-border: #dce3eb;
-  --color-code: #e9eef4;
+  --color-text: var(--brand-deep-space);
+  --color-muted: #52647b;
+  --color-accent: var(--brand-orbit-blue);
+  --color-accent-hover: #244777;
+  --color-accent-soft: #e4ecf8;
+  --color-border: #d5dce6;
+  --color-code: #e9edf4;
+  --color-decoration: var(--brand-solar-coral);
 
-  --font-body: system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  /* Typography */
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 
+  /* Spacing */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.5rem;
   --space-lg: 2rem;
   --space-xl: 3rem;
 
+  /* Layout */
   --width-site: 60rem;
   --width-reading: 70ch;
+}
+
+/* Explicit dark theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #101c30;
+  --color-surface: var(--brand-deep-space);
+  --color-text: var(--brand-stardust);
+  --color-muted: #b4c2d6;
+  --color-accent: var(--brand-moon-dust);
+  --color-accent-hover: #d4e4fa;
+  --color-accent-soft: #243b5c;
+  --color-border: #354963;
+  --color-code: #22344f;
+}
+
+/* Follow the operating system when no explicit theme is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    --color-background: #101c30;
+    --color-surface: var(--brand-deep-space);
+    --color-text: var(--brand-stardust);
+    --color-muted: #b4c2d6;
+    --color-accent: var(--brand-moon-dust);
+    --color-accent-hover: #d4e4fa;
+    --color-accent-soft: #243b5c;
+    --color-border: #354963;
+    --color-code: #22344f;
+  }
 }
 
 /* Base document styles */
@@ -44,7 +90,8 @@ body {
   background: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.125rem;
+  font-weight: 400;
   line-height: 1.7;
 }
 
@@ -54,7 +101,8 @@ h1,
 h2,
 h3 {
   line-height: 1.25;
-  font-weight: 650;
+  font-family: var(--font-heading);
+  font-weight: 600;
   overflow-wrap: break-word;
 }
 
