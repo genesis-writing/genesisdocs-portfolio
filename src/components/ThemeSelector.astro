@@ -1,74 +1,205 @@
-<div class="theme-selector" hidden>
-  <label for="theme-preference">Theme</label>
 
-  <select id="theme-preference">
-    <option value="system">System</option>
-    <option value="light">Light</option>
-    <option value="dark">Dark</option>
-  </select>
-</div>
+<fieldset class="theme-selector" hidden>
+  <legend class="visually-hidden">Theme</legend>
+
+  <label class="theme-option" title="Light">
+    <input
+      type="radio"
+      name="theme-preference"
+      value="light"
+      aria-label="Light"
+    />
+    <span class="theme-icon">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+        <path d="m4.93 4.93 1.42 1.42m11.3 11.3 1.42 1.42" />
+        <path d="m4.93 19.07 1.42-1.42m11.3-11.3 1.42-1.42" />
+      </svg>
+    </span>
+  </label>
+
+  <label class="theme-option" title="System">
+    <input
+      type="radio"
+      name="theme-preference"
+      value="system"
+      aria-label="System"
+      checked
+    />
+    <span class="theme-icon">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M12 17v4M8 21h8" />
+      </svg>
+    </span>
+  </label>
+
+  <label class="theme-option" title="Dark">
+    <input
+      type="radio"
+      name="theme-preference"
+      value="dark"
+      aria-label="Dark"
+    />
+    <span class="theme-icon">
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M20.9 13.35A9 9 0 0 1 10.65 3.1
+             9 9 0 1 0 20.9 13.35Z"
+        />
+      </svg>
+    </span>
+  </label>
+</fieldset>
 
 <script>
-  const selector = document.querySelector<HTMLSelectElement>(
-    "#theme-preference"
+  const selector = document.querySelector<HTMLFieldSetElement>(
+    ".theme-selector"
   );
 
   if (selector) {
     const root = document.documentElement;
     const storageKey = "genesisdocs-theme";
 
-    selector.value = root.dataset.theme || "system";
+    const radios = selector.querySelectorAll<HTMLInputElement>(
+      'input[name="theme-preference"]'
+    );
 
-    selector.addEventListener("change", () => {
-      const preference = selector.value;
+    const initialPreference = root.dataset.theme || "system";
 
-      if (preference === "light" || preference === "dark") {
-        root.dataset.theme = preference;
-      } else {
-        root.removeAttribute("data-theme");
-      }
+    radios.forEach((radio) => {
+      radio.checked = radio.value === initialPreference;
 
-      try {
-        if (preference === "system") {
-          localStorage.removeItem(storageKey);
+      radio.addEventListener("change", () => {
+        if (!radio.checked) return;
+
+        const preference = radio.value;
+
+        if (preference === "light" || preference === "dark") {
+          root.dataset.theme = preference;
         } else {
-          localStorage.setItem(storageKey, preference);
+          root.removeAttribute("data-theme");
         }
-      } catch {
-        // Theme switching remains available without storage.
-      }
+
+        try {
+          if (preference === "system") {
+            localStorage.removeItem(storageKey);
+          } else {
+            localStorage.setItem(storageKey, preference);
+          }
+        } catch {
+          // Theme switching remains available without storage.
+        }
+      });
     });
 
-    selector.closest(".theme-selector")?.removeAttribute("hidden");
+    selector.removeAttribute("hidden");
   }
 </script>
 
 <style>
   .theme-selector:not([hidden]) {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-  }
-
-  label {
-    font-size: 0.875rem;
-    color: var(--color-muted);
-  }
-
-  select {
-    font-family: var(--font-heading);
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-text);
-    background: var(--color-surface);
+    flex-shrink: 0;
+    gap: 2px;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 3px;
     border: 1px solid var(--color-muted);
-    border-radius: 0.375rem;
-    padding: 0.375rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+  }
+
+  .visually-hidden,
+  .theme-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .theme-option {
+    position: relative;
+    display: flex;
     cursor: pointer;
   }
 
-  select:focus-visible {
+  .theme-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--color-muted);
+    border: 1px solid transparent;
+    border-radius: 50%;
+  }
+
+  .theme-option:hover .theme-icon {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .theme-option input:checked + .theme-icon {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
+  }
+
+  .theme-option input:focus-visible + .theme-icon {
     outline: 2px solid var(--color-accent);
-    outline-offset: 4px;
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .theme-option input:checked + .theme-icon {
+      color: HighlightText;
+      background: Highlight;
+      border-color: Highlight;
+      forced-color-adjust: none;
+    }
+
+    .theme-option input:focus-visible + .theme-icon {
+      outline-color: Highlight;
+    }
   }
 </style>
