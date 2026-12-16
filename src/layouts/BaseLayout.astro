@@ -7,6 +7,7 @@ interface Props {
   title?: string;
   description?: string;
   readingLayout?: boolean;
+  canonical?: boolean;
   frontmatter?: {
     title: string;
     description?: string;
@@ -21,7 +22,11 @@ const readingLayout =
   Astro.props.readingLayout ?? frontmatter?.readingLayout ?? false;
 
 const siteName = "Genesis Docs";
-const siteUrl = "https://portfolio.genesisdocs.workers.dev";
+const siteUrl = Astro.site;
+if (!siteUrl) {
+  throw new Error("The production site URL must be configured in astro.config.mjs.");
+}
+const canonical = Astro.props.canonical ?? true;
 
 const pageTitle = title ? `${title} | Genesis Sorto` : "Genesis Sorto";
 const pageDescription =
@@ -59,6 +64,8 @@ const socialImageAlt =
 
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+
+    {canonical && <link rel="canonical" href={pageUrl} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

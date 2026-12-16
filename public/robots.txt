@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio.genesisdocs.workers.dev/sitemap-index.xml
