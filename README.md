@@ -1,5 +1,9 @@
 # Genesis — Portfolio
 
+[![Cloudflare Build](https://img.shields.io/github/check-runs/genesis-writing/genesisdocs-portfolio/main?nameFilter=Workers%20Builds%3A%20portfolio&label=Cloudflare%20Build&logo=cloudflare)](https://github.com/genesis-writing/genesisdocs-portfolio/commits/main/)
+[![Astro](https://img.shields.io/badge/Astro-8038CA?logo=astro&logoColor=white)](https://astro.build/)
+[![Website](https://img.shields.io/badge/Website-live%20site-blue)](https://portfolio.genesisdocs.workers.dev/)
+
 My personal technical writing portfolio and blog, built with Astro.
 
 ## Tech stack
