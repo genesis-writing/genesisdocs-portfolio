@@ -73,8 +73,22 @@ function isActive(href: string): boolean {
   }
 
   @media (max-width: 640px) {
+    nav {
+      flex: 1 1 auto;
+      max-inline-size: 100%;
+    }
+
     ul {
-      gap: var(--space-xs) var(--space-sm);
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 44px;
+      min-block-size: 44px;
     }
   }
 </style>
