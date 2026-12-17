@@ -20,7 +20,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
 <BaseLayout
   title="Home"
-  description="Genesis Sorto, Senior Technical Writer. Explore my work and writing on documentation engineering, knowledge systems, and AI workflows."
+  description="Genesis Sorto, Senior Technical Writer. Explore my work and writing on documentation engineering, knowledge systems, and AI-assisted workflows."
 >
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-content">
@@ -29,16 +29,20 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
       <p class="hero-role">Senior Technical Writer</p>
 
       <p class="hero-intro">
-        My love for technical writing has led me down quite a few
-        technical rabbit holes. These days, I'm particularly interested
-        in building documentation systems, improving workflows with AI,
-        and exploring how we organize and maintain knowledge.
+        I write software documentation and enjoy finding better ways to organize
+        and maintain technical information.
+      </p>
+
+      <p class="hero-intro">
+        My love for technical writing has led me down quite a few technical
+        rabbit holes. These days, I'm particularly interested in documentation
+        systems, AI-assisted workflows, and how we organize knowledge.
       </p>
 
       <ul class="topic-list" aria-label="Areas of interest">
         <li>Documentation engineering</li>
         <li>Knowledge systems</li>
-        <li>AI workflows</li>
+        <li>AI-assisted workflows</li>
       </ul>
     </div>
 
@@ -74,6 +78,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
           </h3>
 
           <p class="content-meta">Technical documentation</p>
+          <p class="entry-description">{kap.data.description}</p>
         </article>
       )}
 
@@ -84,6 +89,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
           </h3>
 
           <p class="content-meta">Software development</p>
+          <p class="entry-description">{crowrite.data.description}</p>
         </article>
       )}
     </div>
@@ -97,7 +103,10 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
     <div class="entry-list">
       {recentArticles.map((article) => (
-        <article class="entry">
+        <article class:list={[
+          "entry",
+          { "entry-highlight": article.id === "my-technical-writing-system-eight-months-later" },
+        ]}>
           <h3>
             <a href={`/writing/${article.id}/`}>
               {article.data.title}
@@ -108,7 +117,9 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
             <time datetime={article.data.publishDate.toISOString()}>
               {dateFormatter.format(article.data.publishDate)}
             </time>
+            <span> · {article.data.category}</span>
           </p>
+          <p class="entry-description">{article.data.description}</p>
         </article>
       ))}
     </div>
@@ -237,6 +248,17 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
 
   .entry .content-meta {
     margin: 0;
+  }
+
+  .entry-description {
+    margin: 0.25rem 0 0;
+  }
+
+  .entry-highlight {
+    padding: var(--space-sm);
+    border-inline-start: 3px solid var(--color-accent);
+    border-radius: 0.375rem;
+    background: var(--color-accent-soft);
   }
 
   @media (max-width: 760px) {

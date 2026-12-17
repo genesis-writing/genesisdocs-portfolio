@@ -1,6 +1,6 @@
 ---
 title: "2024 Year in Review"
-description: "Reflecting on what I learned in 2024"
+description: "A year of learning about AI, completing CS50, exploring API documentation, and experimenting with docs as code."
 publishDate: 2025-02-22
 category: "Learning & Experiments"
 tags: [writing, learning, ai]

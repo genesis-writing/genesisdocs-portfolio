@@ -12,15 +12,15 @@ technologies:
 - APIs
 ---
 
-## Why I built Crowrite
+## Why I built it
 
-When it came time to build my final project for CS50x, I struggled to come up with an idea. I eventually turned to my day-to-day work as a technical writer for inspiration.
+When it came time to decide what to build for my final project, I had a hard time settling on an idea. I ended up combining a few things I was interested in with some of the things I wanted to practise as a new programmer.
 
-I wanted to build something that would allow me to extract headings from a webpage and get a quick overview of its information architecture. I also wanted more practice working with APIs.
+As a technical writer, I thought it would be neat to build something that could extract headings from a webpage so I could get a better look at its information structure. I also wanted more experience working with APIs.
 
-Throw in my love for birds, an interest in words, and the fact that I regularly read the Write the Docs newsletter, and you get Crowrite!
+Somewhere along the way, I added a dictionary, a Write the Docs newsletter feed, and random pictures of birds. Because why not?
 
-The name combines my love for birds and writing, and I think it sounds neat. 😎
+And that's how Crowrite came to be. I also thought the name sounded pretty neat. 😎
 
 ## What I built
 
@@ -50,7 +50,7 @@ Finding suitable APIs and figuring out how to register for and use them took som
 
 I remember the dictionary API being particularly tricky. The response contained a lot more information than I needed, so making a successful API call was only part of the challenge. I still had to figure out how to navigate the response, extract the relevant data, and display it in my application.
 
-I built the application myself and turned to CS50's Duck debugger and ChatGPT when I got stuck.
+I built the application myself and used CS50's Duck debugger and ChatGPT to help troubleshoot issues during my final project.
 
 ## Demo
 
@@ -73,6 +73,8 @@ Check out my original demo to see the application in action!
 
 Looking back, Crowrite was essentially a little tool I built for myself. It gave me the opportunity to experiment with APIs, databases, authentication, and different data formats while building something that reflected my own interests.
 
+:::note
 Crowrite hasn't been maintained since I submitted it in July 2024. I've kept it in my portfolio as a record of what I was able to build at that point in my programming journey.
+:::
 
 For more about my experience taking the course, check out [Completing CS50](/writing/completing-cs50/).

@@ -9,55 +9,51 @@ readingLayout: true
 
 Hi, I'm Genesis Sorto (Gen for short)! I'm a Senior Technical Writer based in Canada with experience in software, telecommunications, and biotechnology.
 
-I love learning, figuring out how things work, and making technical topics easier for others to understand. I also really enjoy taking a mess of information and giving it some structure.
+I love learning, figuring out how things work, and making technical topics easier for others to understand. I also enjoy taking a mess of information and giving it some structure.
 
 ## How I got here
 
-My journey into technical writing started in 2018 when I worked as a Customer Support Representative at a telecommunications company.
+My journey into technical writing started in customer support in the telecommunications industry in 2018. I started creating checklists and procedures for myself, which eventually grew into maintaining knowledge bases, writing standard operating procedures, and training others.
 
-To help customers troubleshoot issues, I first had to understand how things worked. I started creating checklists and little procedures for myself to make troubleshooting more systematic. Eventually, I found myself writing standard operating procedures, maintaining knowledge bases, and training other representatives.
+My skills in documentation and knowledge sharing led to a promotion to training coordinator, where I developed written and video learning materials. In 2022, I joined a software company in a dedicated technical writing role.
 
-That led me to a Training Coordinator role, where I developed training materials, maintained internal documentation, and built a library of written and video learning resources.
+In 2024, I completed Harvard's CS50x: Introduction to Computer Science course and built [Crowrite](/work/crowrite/), a web application that brought together a few of my personal interests. Learning how to program gave me a greater appreciation for the technology I write about and opened up a whole new set of rabbit holes.
 
-In 2022, I transitioned into a dedicated technical writing role in software, and I've been working in the profession ever since.
+## What I do
 
-My curiosity about technology has also led me to explore programming. In 2024, I completed Harvard's CS50x: Introduction to Computer Science course, where I built [Crowrite](/work/crowrite/) as my final project.
+As a Senior Technical Writer, I lead the development and maintenance of end-user software documentation and release notes. I also develop documentation strategies to improve the quality, consistency, and accessibility of our content.
 
-Over time, building documentation systems and improving the workflows around them have become a natural extension of my day-to-day work.
+As AI began changing the way we work, I became increasingly interested in what that meant for technical writing. It's changed how I approach documentation, and agentic workflows are now a significant part of my day-to-day work.
 
 ## How I work
 
-### My foundation
+### At work
 
-Whether I'm working on documentation professionally or on a personal project, a few things remain consistent.
+I primarily work with Confluence, Jira, Slack, and Claude Code.
 
-Markdown is my preferred authoring format because of its simplicity. It's also particularly useful when working with AI agents, as there's less markup to sift through compared to something like HTML.
-
-I use Git for version control, not just for my portfolio but also for the documentation system I've been building at work. I also work with VS Code and use Mermaid to create diagrams.
-
-### Professional practice
-
-At work, I use tools like Confluence, Jira, and Slack to gather information, track documentation work, and collaborate with other teams.
-
-Claude Code is a core part of my documentation workflow. I use agent skills, scripts, context files, and MCP connections to support different stages of the documentation development life cycle.
+Much of my documentation workflow revolves around working with AI agents. I build and refine reusable workflows, orchestrate agents to carry out documentation tasks, and review their outputs. I use skills, scripts, context files, and the Model Context Protocol (MCP) to support and automate parts of my documentation process.
 
 I go into more detail about how I've been building and refining this system in [My Technical Writing System, Eight Months Later](/writing/my-technical-writing-system-eight-months-later/).
 
 ### Personal projects
 
-My portfolio is a space for me to experiment with technologies, put what I've learned into practice, and have fun!
+My portfolio is where I get to play around with different technologies and put what I'm learning into practice.
 
-This iteration is built with Astro, HTML, and CSS, with pnpm for package management and GitHub for hosting the source code.
+I've built documentation sites using MkDocs and Docusaurus and developed my own docs-as-code workflows using Markdown, VS Code, Git, and GitHub.
 
-I also use ChatGPT outside of work to explore ideas, learn about unfamiliar technologies, and work through problems in my personal projects.
+My current portfolio is built with Astro and hosted on Cloudflare Workers. This time around, I took a more collaborative approach to development using AI, which gave me an opportunity to work with a framework I hadn't used before.
 
-Before Astro, I experimented with WordPress, Docusaurus, and MkDocs. I've documented that experience in [My Docs-as-Code Journey](/writing/my-docs-as-code-journey/).
+I've documented my earlier experience in [My Docs-as-Code Journey](/writing/my-docs-as-code-journey/).
 
-### Currently exploring
+## What I'm exploring
 
-- **Ollama and local LLMs:** Experimenting with running models locally and exploring their potential applications in technical writing.
-- **Vale:** Exploring automated prose linting and how it could complement editorial review.
+Lately, I've been interested in:
+
+- Documentation engineering and workflow automation
+- Knowledge architecture and information organization
+- Context engineering
+- Running local large language models (LLMs) with Ollama
 
 ## A little outside of work
 
-When I'm not working on documentation or tinkering with technology, I enjoy strength training and spending time with my dog.
+Outside of work, I enjoy strength training and spending time with my dog.

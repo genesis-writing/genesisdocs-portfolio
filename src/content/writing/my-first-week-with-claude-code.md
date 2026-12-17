@@ -1,6 +1,6 @@
 ---
 title: "My First Week with Claude Code"
-description: "Engineering a writing system for technical documentation"
+description: "My first experiments with Claude Code, reusable prompts, and building a system for technical documentation."
 publishDate: 2026-02-22
 category: "AI & Knowledge Systems"
 tags: [ai, claude-code, documentation-engineering]
@@ -34,7 +34,7 @@ You really do have to build this system brick by brick, but I'm already seeing t
 
 This shift has forced me into a systems thinking mindset. I'm starting to think more like a system architect. I'm thinking about how to create pipelines, employ agents, and operate as a coordinated team of one.
 
-There isn't a standard technical writing AI course for this yet. We're all just figuring it out in real time. This experimental phase actually feels familiar. It brings me back to my biotech days. I feel like a scientist in a lab again, setting up experiments, documenting variables, analyzing results, and optimizing for the next run.
+At the time, I hadn't come across a standard technical writing AI course for this. We're all just figuring it out in real time. This experimental phase actually feels familiar. It brings me back to my biotech days. I feel like a scientist in a lab again, setting up experiments, documenting variables, analyzing results, and optimizing for the next run.
 
 Some parts of my system are working perfectly. Others are "good enough" but will need a rewrite later. But that's the point.
 

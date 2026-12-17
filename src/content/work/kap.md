@@ -1,10 +1,12 @@
 ---
 title: Kap Quick Start Guide
-description: Learn how to set up Kap, record your screen, and export your first recording on a Mac.
+description: A quick start guide for setting up Kap, recording your screen, and exporting your first recording on a Mac.
 product: Kap
 ---
 
-*Portfolio note: This guide is an original documentation sample for an earlier version of Kap. The instructions and screenshots reflect the application and macOS interface at the time of writing and have not been revalidated against current releases.*
+:::note
+This documentation sample was written for an earlier version of Kap. The instructions and screenshots reflect the application and macOS interface at the time of writing and haven't been revalidated against current releases.
+:::
 
 ## Requirements
 
@@ -26,9 +28,11 @@ Before you begin, ensure you have installed Kap and granted the application perm
 
 If you intend to narrate your recordings, grant Kap access to your microphone as well.
 
-**Tip:** If you use Kap frequently, right-click its Dock icon and select **Options > Keep in Dock**.
+:::tip
+If you use Kap frequently, right-click its Dock icon and select **Options > Keep in Dock**.
+:::
 
-## How to complete a recording in six easy steps
+## Record your screen
 
 ### Step 1: Open Kap
 
