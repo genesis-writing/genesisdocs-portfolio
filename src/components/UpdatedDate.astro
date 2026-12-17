@@ -1,0 +1,17 @@
+---
+interface Props {
+  updatedDate?: Date;
+}
+
+const { updatedDate } = Astro.props;
+const formattedDate = updatedDate && new Intl.DateTimeFormat("en-CA", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(updatedDate);
+---
+
+{updatedDate && (
+  <p class="content-meta">
+    Last updated: <time datetime={updatedDate.toISOString()}>{formattedDate}</time>
+  </p>
+)}

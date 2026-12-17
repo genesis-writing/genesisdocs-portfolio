@@ -3,6 +3,7 @@
 import { getCollection, render } from "astro:content";
 import type { CollectionEntry } from "astro:content";
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import { readingTime } from "../../utils/reading-time";
 
 export async function getStaticPaths() {
   const articles = await getCollection("writing");
@@ -18,8 +19,8 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { Content } = await render(article);
-const { title, description, publishDate, category } = article.data;
+const { Content, headings } = await render(article);
+const { title, description, publishDate, category, toc, updatedDate } = article.data;
 ---
 
 <ArticleLayout
@@ -27,6 +28,10 @@ const { title, description, publishDate, category } = article.data;
   description={description}
   published={publishDate.toISOString()}
   category={category}
+  minutes={readingTime(article.body)}
+  headings={headings}
+  toc={toc}
+  updatedDate={updatedDate}
 >
   <Content />
 </ArticleLayout>

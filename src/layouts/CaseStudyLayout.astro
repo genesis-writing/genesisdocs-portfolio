@@ -1,10 +1,17 @@
 
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import BackToTop from "../components/BackToTop.astro";
+import UpdatedDate from "../components/UpdatedDate.astro";
+import type { MarkdownHeading } from "astro";
 
 interface Props {
   title: string;
   description: string;
+  headings: MarkdownHeading[];
+  toc?: boolean;
+  updatedDate?: Date;
   technologies?: string[];
   projectType?: string;
 }
@@ -14,6 +21,9 @@ const {
   description,
   technologies = [],
   projectType,
+  headings,
+  toc,
+  updatedDate,
 } = Astro.props;
 ---
 
@@ -27,6 +37,7 @@ const {
       <p class="eyebrow">Case study</p>
       <h1>{title}</h1>
       <p class="lead">{description}</p>
+      <UpdatedDate updatedDate={updatedDate} />
     </header>
 
     {(projectType || technologies.length > 0) && (
@@ -47,8 +58,12 @@ const {
       </dl>
     )}
 
+    <TableOfContents headings={headings} toc={toc} expanded />
+
     <div class="prose">
       <slot />
     </div>
+
+    <BackToTop />
   </article>
 </BaseLayout>
