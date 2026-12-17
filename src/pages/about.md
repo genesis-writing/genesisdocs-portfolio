@@ -29,7 +29,7 @@ As AI began changing the way we work, I became increasingly interested in what t
 
 ### At work
 
-I primarily work with Confluence, Jira, Slack, and Claude Code.
+I use Claude Code alongside our documentation platform, issue tracker, and team messaging tools.
 
 Much of my documentation workflow revolves around working with AI agents. I build and refine reusable workflows, orchestrate agents to carry out documentation tasks, and review their outputs. I use skills, scripts, context files, and the Model Context Protocol (MCP) to support and automate parts of my documentation process.
 
