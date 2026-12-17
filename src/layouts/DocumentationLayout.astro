@@ -3,6 +3,7 @@
 import BaseLayout from "./BaseLayout.astro";
 import TableOfContents from "../components/TableOfContents.astro";
 import BackToTop from "../components/BackToTop.astro";
+import MediaViewer from "../components/MediaViewer.astro";
 import UpdatedDate from "../components/UpdatedDate.astro";
 import type { MarkdownHeading } from "astro";
 
@@ -42,6 +43,7 @@ const { title, description, product, headings, toc, updatedDate } = Astro.props;
 
     <BackToTop />
   </article>
+  <MediaViewer />
 </BaseLayout>
 
 <style>
