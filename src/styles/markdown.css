@@ -164,3 +164,27 @@
 .prose .media-link:hover span {
   text-decoration-thickness: 2px;
 }
+
+/* Optional opposite-theme screenshots. Each visible link retains its own
+   alt text, full-size target, and native navigation fallback. */
+.prose .theme-screenshot-pair > .media-link[data-screenshot-theme="light"] {
+  display: none;
+}
+
+:root[data-theme="dark"] .prose .theme-screenshot-pair > .media-link[data-screenshot-theme="dark"] {
+  display: none;
+}
+
+:root[data-theme="dark"] .prose .theme-screenshot-pair > .media-link[data-screenshot-theme="light"] {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .prose .theme-screenshot-pair > .media-link[data-screenshot-theme="dark"] {
+    display: none;
+  }
+
+  :root:not([data-theme]) .prose .theme-screenshot-pair > .media-link[data-screenshot-theme="light"] {
+    display: block;
+  }
+}

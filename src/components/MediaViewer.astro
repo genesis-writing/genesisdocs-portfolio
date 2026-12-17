@@ -43,7 +43,16 @@
       image.alt = "";
       original.removeAttribute("href");
       status.textContent = "";
-      opener?.focus({ preventScroll: true });
+      // System appearance can change while the dialog is open. If that
+      // hides the original trigger, return focus to its visible counterpart.
+      let focusTarget = opener;
+      const pair = opener?.closest(".theme-screenshot-pair");
+      if (opener && pair && opener.getClientRects().length === 0) {
+        focusTarget = Array.from(
+          pair.querySelectorAll<HTMLAnchorElement>("a.media-link")
+        ).find((link) => link.getClientRects().length > 0) ?? null;
+      }
+      focusTarget?.focus({ preventScroll: true });
       opener = null;
     });
 
