@@ -38,7 +38,10 @@ If you use Kap frequently, right-click its Dock icon and select **Options > Keep
 
 Open the Kap application. The screen will darken, and the toolbar will appear.
 
-![Darkened screen with the Kap toolbar](/images/kap/589844.png)
+<a class="media-link" href="/images/kap/589844.png">
+  <img src="/images/kap/589844-inline.webp" alt="Darkened desktop with the Kap capture toolbar at the bottom centre." width="1252" height="926" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ### Step 2: Define the recording area
 
@@ -48,25 +51,37 @@ Define the recording area using one of three capture methods:
 - Application window capture
 - Full-screen capture
 
-![Kap recording area selection](/images/kap/589851.jpg)
+<a class="media-link" href="/images/kap/589851.jpg">
+  <img src="/images/kap/589851-inline.webp" alt="Dotted selection boundary with corner handles around the browser window." width="1252" height="931" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ### Step 3: Start recording
 
 Click the record button to start recording.
 
-![Record button on the Kap toolbar](/images/kap/589857.jpg)
+<a class="media-link" href="/images/kap/589857.jpg">
+  <img src="/images/kap/589857-inline.webp" alt="Blue arrow pointing to the circular record button in the centre of the Kap toolbar." width="1252" height="931" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ### Step 4: Stop recording
 
 Click the stop button in the menu bar to end the recording session.
 
-![Stop recording button in the menu bar](/images/kap/589863.jpg)
+<a class="media-link" href="/images/kap/589863.jpg">
+  <img src="/images/kap/589863-inline.webp" alt="Blue arrow pointing to the stop recording icon beside the elapsed-time counter in the macOS menu bar." width="1252" height="910" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ### Step 5: Review your recording
 
 After the recording ends, an editor window will appear.
 
-![Kap editor window](/images/kap/589869.jpg)
+<a class="media-link" href="/images/kap/589869.jpg">
+  <img src="/images/kap/589869-inline.webp" alt="Kap editor showing the recording preview, playback timeline, and export controls beneath it." width="1252" height="836" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ### Step 6: Export your recording
 
@@ -74,7 +89,10 @@ Set the recording dimensions, frames per second, file format, and export locatio
 
 Click **Convert** to save the recording. You can also customize the file's name, tags, and destination.
 
-![Recording export options in the Kap editor](/images/kap/589884.png)
+<a class="media-link" href="/images/kap/589884.png">
+  <img src="/images/kap/589884-inline.webp" alt="Bottom toolbar of the Kap editor showing Size, FPS, file format, Save to Disk, and Convert controls." width="1252" height="961" loading="lazy" decoding="async">
+  <span>View full-size screenshot</span>
+</a>
 
 ## Preferences and plugins
 

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="474" viewBox="0 0 450 474" role="img" aria-labelledby="title desc">
+  <title id="title">Human-led technical writing workflow</title>
+  <desc id="desc">The technical writer directs the work. Reference context, reusable skills and scripts, and connected tools support AI-assisted drafting. The writer reviews style, duplication, and accuracy before handing the draft to a subject matter expert.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; font-size: 15px; fill: #182b49; text-anchor: middle; }
+    .frame { fill: #fff8f1; stroke: #d5dce6; }
+    .node { fill: #e4ecf8; stroke: #345d9d; }
+    .primary { fill: #345d9d; }
+    .primary-text { fill: #fff8f1; font-weight: 600; }
+    .heading { font-weight: 600; }
+    .detail { font-size: 12px; fill: #52647b; }
+    .edge { fill: none; stroke: #345d9d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #fff8f1; }
+      .frame { fill: #101c30; stroke: #354963; }
+      .node { fill: #243b5c; stroke: #aec9ef; }
+      .primary { fill: #345d9d; }
+      .detail { fill: #b4c2d6; }
+      .edge { stroke: #aec9ef; }
+    }
+  </style>
+  <rect class="frame" x=".5" y=".5" width="449" height="473" rx="8"/>
+  <rect class="primary" x="104" y="19" width="242" height="48" rx="6"/>
+  <text class="primary-text" x="225" y="39">Technical writer</text>
+  <text class="primary-text" x="225" y="56" style="font-size:12px;font-weight:400">Directs the work</text>
+  <path class="edge" d="M225 67V83H80V101M225 83V101M225 83H370V101"/>
+  <path class="edge" d="m76 96 4 5 4-5m137 0 4 5 4-5m137 0 4 5 4-5"/>
+  <rect class="node" x="12" y="102" width="136" height="78" rx="6"/>
+  <rect class="node" x="157" y="102" width="136" height="78" rx="6"/>
+  <rect class="node" x="302" y="102" width="136" height="78" rx="6"/>
+  <text class="heading" x="80" y="126">Reference</text>
+  <text class="heading" x="80" y="144">context</text>
+  <text class="detail" x="80" y="164">Docs and guidelines</text>
+  <text class="heading" x="225" y="126">Reusable skills</text>
+  <text class="heading" x="225" y="144">and scripts</text>
+  <text class="detail" x="225" y="164">Repeatable tasks</text>
+  <text class="heading" x="370" y="126">Connected</text>
+  <text class="heading" x="370" y="144">tools</text>
+  <text class="detail" x="370" y="164">MCP</text>
+  <path class="edge" d="M80 180V196H225M370 180V196H225M225 180V217m-4-5 4 5 4-5"/>
+  <rect class="primary" x="104" y="218" width="242" height="46" rx="6"/>
+  <text class="primary-text" x="225" y="246">AI-assisted drafting</text>
+  <path class="edge" d="M225 264V286m-4-5 4 5 4-5"/>
+  <rect class="node" x="75" y="287" width="300" height="93" rx="6"/>
+  <text class="heading" x="225" y="311">Human review</text>
+  <text x="225" y="334">Style · Duplication · Accuracy</text>
+  <text class="detail" x="225" y="357">Source verification and hands-on testing</text>
+  <path class="edge" d="M225 380V403m-4-5 4 5 4-5"/>
+  <rect class="node" x="104" y="404" width="242" height="48" rx="6"/>
+  <text class="heading" x="225" y="425">SME handoff</text>
+  <text class="detail" x="225" y="442">Subject matter expert review</text>
+</svg>

@@ -36,6 +36,11 @@ Crowrite brings together a handful of features that I thought would be useful (o
 
 ## How I built it
 
+<a class="media-link" href="/images/diagrams/crowrite-architecture.svg">
+  <img src="/images/diagrams/crowrite-architecture.svg" alt="High-level Crowrite architecture: browser, Jinja and Bootstrap presentation, Python and Flask application logic, and SQLite, Beautiful Soup, and external APIs." width="450" height="400" loading="lazy" decoding="async">
+  <span>View full-size diagram</span>
+</a>
+
 In a nutshell, here's how I built Crowrite:
 
 - **Flask:** The Python web framework I used to build the application.

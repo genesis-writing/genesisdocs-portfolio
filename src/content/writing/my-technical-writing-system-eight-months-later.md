@@ -27,6 +27,11 @@ Sometimes the work starts with an issue from an issue tracker, sometimes it's a 
 
 The details belong to my employer, so I'm sharing the shape of the workflow and keeping the specifics out.
 
+<a class="media-link" href="/images/diagrams/technical-writing-workflow.svg">
+  <img src="/images/diagrams/technical-writing-workflow.svg" alt="Conceptual workflow: the technical writer directs AI-assisted drafting supported by reference context, reusable skills and scripts, and connected tools, then reviews style, duplication, and accuracy before SME handoff." width="450" height="474" loading="lazy" decoding="async">
+  <span>View full-size diagram</span>
+</a>
+
 ## Many arms, one writer
 
 I keep several sessions open at once and guide each one like a junior technical writer. I give feedback in one window, jump to the next, and circle back when the first one finishes.
