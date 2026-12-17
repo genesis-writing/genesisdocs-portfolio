@@ -1,14 +1,21 @@
 
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import BackToTop from "../components/BackToTop.astro";
+import UpdatedDate from "../components/UpdatedDate.astro";
+import type { MarkdownHeading } from "astro";
 
 interface Props {
   title: string;
   description: string;
+  headings: MarkdownHeading[];
+  toc?: boolean;
+  updatedDate?: Date;
   product?: string;
 }
 
-const { title, description, product } = Astro.props;
+const { title, description, product, headings, toc, updatedDate } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -24,11 +31,16 @@ const { title, description, product } = Astro.props;
 
       <h1>{title}</h1>
       <p class="lead">{description}</p>
+      <UpdatedDate updatedDate={updatedDate} />
     </header>
+
+    <TableOfContents headings={headings} toc={toc} expanded />
 
     <div class="prose">
       <slot />
     </div>
+
+    <BackToTop />
   </article>
 </BaseLayout>
 

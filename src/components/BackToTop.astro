@@ -1,0 +1,35 @@
+<div class="back-to-top">
+  <a href="#main-content">
+    <svg aria-hidden="true" focusable="false" width="20" height="20"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2c-3 3-5 6-5 10v4h10v-4c0-4-2-7-5-10Z" />
+      <circle cx="12" cy="10" r="1.8" />
+      <path d="m7 12-4 4v3l4-2m10-5 4 4v3l-4-2M10 19l2 3 2-3" />
+    </svg>
+    Back to top
+  </a>
+</div>
+
+<style>
+  .back-to-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-lg);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 44px;
+    min-height: 44px;
+    font-weight: 600;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+</style>

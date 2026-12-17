@@ -1,15 +1,23 @@
 
 ---
 import BaseLayout from "./BaseLayout.astro";
+import TableOfContents from "../components/TableOfContents.astro";
+import BackToTop from "../components/BackToTop.astro";
+import UpdatedDate from "../components/UpdatedDate.astro";
+import type { MarkdownHeading } from "astro";
 
 interface Props {
   title: string;
   description: string;
+  headings: MarkdownHeading[];
+  toc?: boolean;
+  updatedDate?: Date;
   published: string;
   category: string;
+  minutes: number;
 }
 
-const { title, description, published, category } = Astro.props;
+const { title, description, published, category, minutes, headings, toc, updatedDate } = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat("en-CA", {
   dateStyle: "long",
@@ -28,12 +36,17 @@ const formattedDate = new Intl.DateTimeFormat("en-CA", {
       <h1>{title}</h1>
       <p class="lead">{description}</p>
       <p class="content-meta">
-        <time datetime={published}>{formattedDate}</time>
+        <time datetime={published}>{formattedDate}</time> · {minutes} min read
       </p>
+      <UpdatedDate updatedDate={updatedDate} />
     </header>
+
+    <TableOfContents headings={headings} toc={toc} />
 
     <div class="prose">
       <slot />
     </div>
+
+    <BackToTop />
   </article>
 </BaseLayout>

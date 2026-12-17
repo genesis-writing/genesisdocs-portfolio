@@ -11,6 +11,8 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    toc: z.boolean().optional(),
+    updatedDate: z.coerce.date().optional(),
     publishDate: z.coerce.date(),
     category: z.string(),
     tags: z.array(z.string()).default([]),
@@ -25,6 +27,8 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    toc: z.boolean().optional(),
+    updatedDate: z.coerce.date().optional(),
     product: z.string().optional(),
     projectType: z.string().optional(),
     technologies: z.array(z.string()).default([]),
