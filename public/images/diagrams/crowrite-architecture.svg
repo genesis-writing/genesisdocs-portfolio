@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="400" viewBox="0 0 450 400" role="img" aria-labelledby="title desc">
+  <title id="title">Crowrite high-level application architecture</title>
+  <desc id="desc">The browser interacts with a Flask application written in Python, with presentation through Jinja templates and Bootstrap. The application uses SQLite for user records and hashed passwords, Beautiful Soup for HTML and Atom feed parsing, and external APIs for dictionary definitions and bird pictures.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; font-size: 15px; fill: #182b49; text-anchor: middle; }
+    .frame { fill: #fff8f1; stroke: #d5dce6; }
+    .node { fill: #e4ecf8; stroke: #345d9d; }
+    .primary { fill: #345d9d; }
+    .primary-text { fill: #fff8f1; font-weight: 600; }
+    .heading { font-weight: 600; }
+    .detail { font-size: 12px; fill: #52647b; }
+    .edge { fill: none; stroke: #345d9d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #fff8f1; }
+      .frame { fill: #101c30; stroke: #354963; }
+      .node { fill: #243b5c; stroke: #aec9ef; }
+      .primary { fill: #345d9d; }
+      .detail { fill: #b4c2d6; }
+      .edge { stroke: #aec9ef; }
+    }
+  </style>
+  <rect class="frame" x=".5" y=".5" width="449" height="399" rx="8"/>
+  <rect class="node" x="104" y="19" width="242" height="41" rx="6"/>
+  <text class="heading" x="225" y="44">User / web browser</text>
+  <path class="edge" d="M225 61V83m-4-5 4 5 4-5m-8-12 4-5 4 5"/>
+  <rect class="node" x="65" y="84" width="320" height="59" rx="6"/>
+  <text class="heading" x="225" y="106">Presentation</text>
+  <text x="225" y="127">Jinja templates · Bootstrap</text>
+  <path class="edge" d="M225 144V166m-4-5 4 5 4-5m-8-12 4-5 4 5"/>
+  <rect class="primary" x="65" y="167" width="320" height="60" rx="6"/>
+  <text class="primary-text" x="225" y="190">Application logic</text>
+  <text class="primary-text" x="225" y="211" style="font-weight:400">Python · Flask</text>
+  <path class="edge" d="M225 227V250H80V277M225 250V277M225 250H370V277"/>
+  <path class="edge" d="m76 272 4 5 4-5m137 0 4 5 4-5m137 0 4 5 4-5"/>
+  <rect class="node" x="12" y="278" width="136" height="103" rx="6"/>
+  <rect class="node" x="157" y="278" width="136" height="103" rx="6"/>
+  <rect class="node" x="302" y="278" width="136" height="103" rx="6"/>
+  <text class="heading" x="80" y="302">SQLite</text>
+  <text class="detail" x="80" y="328">User records</text>
+  <text class="detail" x="80" y="347">Hashed</text>
+  <text class="detail" x="80" y="362">passwords</text>
+  <text class="heading" x="225" y="302">Beautiful Soup</text>
+  <text class="detail" x="225" y="328">HTML headings</text>
+  <text class="detail" x="225" y="347">Atom feed parsing</text>
+  <text class="heading" x="370" y="302">External APIs</text>
+  <text class="detail" x="370" y="328">Dictionary</text>
+  <text class="detail" x="370" y="347">Bird pictures</text>
+</svg>

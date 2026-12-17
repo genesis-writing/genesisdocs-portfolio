@@ -139,3 +139,28 @@
     background-color: var(--shiki-dark-bg) !important;
   }
 }
+
+/* Informative screenshots and diagrams: native full-size image links. */
+.prose .media-link {
+  display: block;
+  width: fit-content;
+  max-width: min(100%, var(--width-reading));
+  margin-block: var(--space-md);
+  text-decoration: none;
+}
+
+.prose .media-link img {
+  margin-block: 0;
+}
+
+.prose .media-link span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prose .media-link:hover span {
+  text-decoration-thickness: 2px;
+}
