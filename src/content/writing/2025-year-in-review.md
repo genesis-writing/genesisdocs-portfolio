@@ -1,6 +1,6 @@
 ---
 title: "2025 Year in Review"
-description: "Reflecting on what I learned in 2025"
+description: "Getting stronger, becoming a senior technical writer, and discovering how context changed my AI workflows."
 publishDate: 2026-02-15
 category: "Learning & Experiments"
 tags: [writing, learning, ai]
@@ -26,10 +26,10 @@ I started tracking my intake and lifting three to four times a week. Over time, 
 
 ### Using AI as a fitness and nutrition coach
 
-It was sometimes overwhelming to pay attention to both my nutrition and exercises, so I leveraged ChatGPT and Gemini to help keep me on track.
+It was sometimes overwhelming to pay attention to both my nutrition and exercises, so I used ChatGPT and Gemini to help keep me on track.
 
 - **Nutrition:** I use the chatbots to estimate calories and macros for home-cooked meals based on ingredients and weights. This has been invaluable for keeping my nutrition on track. I've seen so many ads for apps that claim they can tell you the nutrition info just by taking a picture of your plate, but I find that a bit silly. How can an app know the exact macros without weighing the food? It's the same issue we face in technical writing: without the right context, the output is just a guess. A photo doesn't provide the same data context that a scale and a list of ingredients do.
-- **Coach:** One of the most fun uses has been using a chatbot as a coach to evaluate workout performance. This was as easy as feeding it a CSV export from my workout tracker app. If my numbers indicated a plateau, we'd create a game plan to overcome that safely. It even reminded me to rest when I got minor injuries, which is a good reminder since we usually want to power through things.
+- **Coach:** One of the most fun uses has been using a chatbot as a coach to evaluate workout performance. This was as easy as feeding it a CSV export from my workout tracker app. If my numbers indicated a plateau, we'd discuss possible adjustments to my training. It even reminded me to rest when I got minor injuries, which is a good reminder since we usually want to power through things.
 
 ## Levelling up to Senior Technical Writer
 
@@ -45,7 +45,7 @@ In my [2024 review](/writing/2024-year-in-review/), I discussed how I used custo
 
 The biggest technical shift for me was working with the [Model Context Protocol (MCP)](https://www.anthropic.com/news/model-context-protocol). Previously, providing an AI model with enough context was a convoluted process involving HTML exports and Python scripts to convert docs to Markdown.
 
-MCP helped bridge the gap between documentation sources and the LLM. For the first time, I had a context-aware collaborator that could retrieve relevant information from existing documentation. This greatly accelerated how fast I could create initial drafts for complex features.
+With MCP, I had a context-aware collaborator that could retrieve relevant information from existing documentation. This greatly accelerated how fast I could create initial drafts for complex features.
 
 ### Speech-to-text and patterns
 

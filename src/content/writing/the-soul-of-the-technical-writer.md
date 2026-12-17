@@ -1,6 +1,6 @@
 ---
 title: "The Soul of the Technical Writer"
-description: "Recent thoughts on what will happen to the technical writing discipline with the rise of AI."
+description: "Reflections on AI, the evolving role of the technical writer, and why human curiosity and judgement still matter."
 publishDate: 2026-02-16
 category: "Technical Communication"
 tags: [ai, technical-writing]
@@ -30,7 +30,7 @@ I am writing prompts and refining them until they produce results that actually 
 
 ## The orchestrator identity
 
-I've had a bit of an identity crisis lately, though maybe crisis is too strong of a word. I am curious if I am still a technical writer or if I am the orchestrator of a system of agents.
+I've had a bit of an identity crisis lately, though maybe crisis is too strong of a word. I wonder if I am still a technical writer or if I am the orchestrator of a system of agents.
 
 As I build out these systems to gather information and share it, I still think the soul of a technical writer is at the centre of it all. You still need that curiosity to learn how something works. You still have to tinker with the product and take note of what worked and what didn't. All of that is done to produce high-quality knowledge that helps someone else succeed.
 

@@ -1,6 +1,6 @@
 ---
 title: "Completing CS50"
-description: "Reflections on completing the CS50 course"
+description: "Why I returned to CS50 in 2024, what I learned from C and Python, and how I built my final project."
 publishDate: 2024-07-25
 category: "Learning & Experiments"
 tags: [learning, cs50, programming]
@@ -26,6 +26,6 @@ Another challenge was week 9 with Flask. The first problem set was manageable. T
 
 When it was time for the final project, I wondered what to build. There's nothing scarier than a blank page (except maybe for C 😅).
 
-I decided to create a Flask app called Crowrite, featuring various technical writing tools. As with documentation projects, I spent much of my time researching and figuring out which libraries would help me build the functionality I needed.
+I decided to create a Flask app called Crowrite, bringing together a few tools and personal interests. As with documentation projects, I spent much of my time researching and figuring out which libraries would help me build the functionality I needed.
 
 If you want to read more about Crowrite, check out my [project](/work/crowrite/)!

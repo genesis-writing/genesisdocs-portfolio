@@ -30,7 +30,7 @@ I also learned that I needed to update my `requirements.txt` file to include new
 
 If you're wondering what a `requirements.txt` file is, check out [this article](https://www.freecodecamp.org/news/python-requirementstxt-explained/) by Tantoluwa Heritage Alabi at freeCodeCamp.
 
-Oh yeah, here's the command I hadn't run before my build to update my file:
+Oh yeah, here's the command I hadn't run before my build to update my file (it records the packages in the active Python environment and overwrites the existing file):
 
 ```bash
 pip3 freeze > requirements.txt
@@ -76,4 +76,4 @@ Since swimlanes were crucial for showing the transfer of information between fiv
 
 ---
 
-*Originally published as a series of blog posts between July and October 2024. Consolidated in December 2026.*
+*Originally published as a series of blog posts between July and October 2024. Consolidated in December 2026. The examples reflect my portfolio setup in 2024.*

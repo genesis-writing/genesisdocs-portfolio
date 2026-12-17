@@ -1,6 +1,6 @@
 ---
 title: "My Technical Writing System, Eight Months Later"
-description: "An update on the documentation system I've been building and running"
+description: "How I orchestrate AI agents, maintain reusable documentation workflows, and review their outputs for style and accuracy."
 publishDate: 2026-10-12
 category: "Documentation Engineering"
 tags: [ai, claude-code, documentation-engineering, mcp]
@@ -33,7 +33,7 @@ I keep several sessions open at once and guide each one like a junior technical 
 
 It reminds me of Doc Ock with his mechanical arms, or Kamaji in *Spirited Away*, with all those arms working on different jobs at once. Doc Ock needed an inhibitor chip to keep his arms in line. I have a style guide.
 
-The system speeds up every stage of the documentation development life cycle, from information gathering to first draft to editorial review to handoff for subject matter expert (SME) review.
+The system speeds up information gathering, drafting, editorial review, and handoff for subject matter expert (SME) review.
 
 The payoff is a shorter time to SME handoff and the ability to keep up with frequent releases. With several sessions running at once, I can also work on multiple documentation projects in parallel.
 
