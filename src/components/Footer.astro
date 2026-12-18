@@ -7,8 +7,8 @@ const currentYear = new Date().getFullYear();
   <div class="container footer-inner">
     <p>&copy; {currentYear} Genesis Sorto</p>
 
-    <nav aria-label="Social links">
-      <ul class="social-links">
+    <nav aria-label="Footer links">
+      <ul class="footer-links">
         <li>
           <a href="https://github.com/genesis-writing">GitHub</a>
         </li>
@@ -17,6 +17,9 @@ const currentYear = new Date().getFullYear();
             LinkedIn
           </a>
         </li>
+        <li>
+          <a href="/privacy/">Privacy</a>
+        </li>        
       </ul>
     </nav>
   </div>
@@ -42,7 +45,7 @@ const currentYear = new Date().getFullYear();
     margin: 0;
   }
 
-  .social-links {
+  .footer-links {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-sm);
@@ -51,7 +54,7 @@ const currentYear = new Date().getFullYear();
     margin: 0;
   }
 
-  .social-links a {
+  .footer-links a {
     display: inline-block;
     padding-block: 0.25rem;
   }
