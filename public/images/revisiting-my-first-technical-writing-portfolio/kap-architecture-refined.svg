@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 556" width="480" height="556" role="img" aria-labelledby="title desc">
+<title id="title">Anatomy of the Kap knowledge base</title>
+<desc id="desc">Eight Markdown articles and shared navigation and validation configuration feed Astro static routes and reusable layouts. These produce a knowledge base overview and individual article pages, with shared desktop and mobile navigation.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#AEC9EF" stroke-width="1.3"/></marker></defs>
+<rect x="1" y="1" width="478" height="554" rx="14" fill="#182B49" stroke="#AEC9EF" stroke-width="2"/>
+<g font-family="Space Grotesk, system-ui, sans-serif" fill="#FFF8F1" text-anchor="middle">
+<text x="240" y="34" font-size="21" font-weight="600">Anatomy of the Kap knowledge base</text>
+<g fill="#233C60" stroke="#AEC9EF" stroke-width="1.3"><rect x="18" y="62" width="214" height="124" rx="9"/><rect x="248" y="62" width="214" height="124" rx="9"/><rect x="18" y="410" width="214" height="124" rx="9"/><rect x="248" y="410" width="214" height="124" rx="9"/></g>
+<g font-size="18" font-weight="600"><text x="125" y="89">Markdown content</text><text x="355" y="89">Shared configuration</text><text x="125" y="437">KB overview</text><text x="355" y="437">Article pages</text></g>
+<g font-family="Source Sans 3, system-ui, sans-serif" font-size="16" fill="#AEC9EF"><text x="125" y="117">8 task-based articles</text><text x="125" y="139">Titles and descriptions</text><text x="125" y="161">Procedures and images</text><text x="355" y="117">Navigation groups</text><text x="355" y="139">Article order</text><text x="355" y="161">Validation metadata</text><text x="125" y="465">Grouped article links</text><text x="125" y="487">Article descriptions</text><text x="355" y="465">Content and context</text><text x="355" y="487">Shared desktop and</text><text x="355" y="509">mobile navigation</text></g>
+<g fill="none" stroke="#AEC9EF" stroke-width="1.8" stroke-linejoin="round"><path d="M125 186V209H240M355 186V209H240V236" marker-end="url(#arrow)"/><path d="M240 352V380H125V404" marker-end="url(#arrow)"/><path d="M240 380H355V404" marker-end="url(#arrow)"/></g>
+<rect x="65" y="240" width="350" height="112" rx="10" fill="#345D9D" stroke="#AEC9EF" stroke-width="1.5"/>
+<text x="240" y="270" font-size="23" font-weight="600">Astro</text>
+<g font-family="Source Sans 3, system-ui, sans-serif" font-size="17"><text x="240" y="298">Content collection and static routes</text><text x="240" y="322">Reusable layouts and components</text></g>
+</g></svg>
