@@ -35,4 +35,17 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { writing, work };
+const kap = defineCollection({
+  loader: glob({
+    pattern: "**/*.md",
+    base: "./src/content/kap",
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    toc: z.boolean().optional(),
+    updatedDate: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { writing, work, kap };

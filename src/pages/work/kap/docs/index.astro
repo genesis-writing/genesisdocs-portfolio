@@ -1,0 +1,50 @@
+---
+import { getCollection } from "astro:content";
+import KapKBLayout from "../../../../layouts/KapKBLayout.astro";
+import { kapArticleHref, kapGroups, kapValidation } from "../../../../utils/kap";
+
+const entries = await getCollection("kap");
+const entriesById = new Map(entries.map((entry) => [entry.id, entry]));
+
+const sections = kapGroups.map(({ overviewHeading, articles }) => ({
+  heading: overviewHeading,
+  entries: articles.map(({ id }) => {
+    const entry = entriesById.get(id);
+
+    if (!entry) {
+      throw new Error(`Kap navigation entry not found: ${id}`);
+    }
+
+    return entry;
+  }),
+}));
+---
+
+<KapKBLayout
+  title="Kap Knowledge Base"
+  description="Learn how to record your screen, edit and export recordings, customize Kap, and troubleshoot common issues."
+>
+  <p>Kap is an open-source screen recorder for macOS. Learn how to record your screen, edit and export recordings, customize Kap, and troubleshoot common issues.</p>
+  <p>
+    This independent documentation sample covers Kap {kapValidation.version}.
+    I validated selected workflows on macOS {kapValidation.macOS} using an {kapValidation.architecture} Mac
+    and reviewed the corresponding application source for additional technical details.
+    Behaviour may differ across Kap and macOS versions.
+  </p>
+  <p>Last product validation: <time datetime={kapValidation.date}>{kapValidation.dateLabel}</time>.</p>
+
+  {sections.map(({ heading, entries }) => (
+    <section>
+      <h2>{heading}</h2>
+      <ul>
+        {entries.map(({ id, data }) => (
+          <li>
+            <a href={kapArticleHref(id)}>{data.title}</a>: {data.description}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <p><a href="/work/kap/">About this documentation project</a></p>
+</KapKBLayout>
