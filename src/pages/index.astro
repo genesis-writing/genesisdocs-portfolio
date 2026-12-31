@@ -3,7 +3,7 @@ import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const kap = await getEntry("work", "kap");
-const crowrite = await getEntry("work", "crowrite");
+const goosie = await getEntry("work", "goosie-diff");
 
 const recentArticles = (await getCollection("writing"))
   .sort(
@@ -71,6 +71,16 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
     </div>
 
     <div class="entry-list work-list">
+      {goosie && (
+        <article class="entry">
+          <p class="content-meta">Documentation engineering</p>
+          <h3>
+            <a href="/work/goosie-diff/">{goosie.data.title}</a>
+          </h3>
+          <p class="entry-description">{goosie.data.description}</p>
+        </article>
+      )}
+
       {kap && (
         <article class="entry">
           <p class="content-meta">Technical documentation</p>
@@ -78,16 +88,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-CA", {
             <a href="/work/kap/">{kap.data.title}</a>
           </h3>
           <p class="entry-description">{kap.data.description}</p>
-        </article>
-      )}
-
-      {crowrite && (
-        <article class="entry">
-          <p class="content-meta">Software development</p>
-          <h3>
-            <a href="/work/crowrite/">{crowrite.data.title}</a>
-          </h3>
-          <p class="entry-description">{crowrite.data.description}</p>
         </article>
       )}
     </div>

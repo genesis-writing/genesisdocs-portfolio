@@ -1,0 +1,480 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Goosie Diff",
+    "version": "0.1.1"
+  },
+  "paths": {
+    "/compare": {
+      "post": {
+        "summary": "Compare snapshots",
+        "description": "Compare two complete MCP tool snapshots. Detect changes to tool names, descriptions, and input schemas. Tool names must be unique within each snapshot. Completeness is asserted by the caller, not independently verified. Duplicate JSON keys and non-finite numbers are rejected. Requires uncompressed UTF-8 JSON, limited to 2 MiB. Only local requests are supported; browser-origin requests are rejected. Downstream impact and runtime behaviour are not verified. Only names, descriptions, and input schemas are compared. Full schema compatibility analysis is not performed. Unknown routes return 404; unsupported methods return 405.",
+        "operationId": "compare_snapshots_compare_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "previous": {
+                    "not": {
+                      "required": [
+                        "nextCursor"
+                      ]
+                    },
+                    "properties": {
+                      "complete": {
+                        "const": true
+                      },
+                      "tools": {
+                        "items": {
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Unique tool name without surrounding whitespace."
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "inputSchema": {
+                              "properties": {
+                                "type": {
+                                  "const": "object"
+                                }
+                              },
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ]
+                            }
+                          },
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "inputSchema"
+                          ]
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object",
+                    "required": [
+                      "complete",
+                      "tools"
+                    ]
+                  },
+                  "current": {
+                    "not": {
+                      "required": [
+                        "nextCursor"
+                      ]
+                    },
+                    "properties": {
+                      "complete": {
+                        "const": true
+                      },
+                      "tools": {
+                        "items": {
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "description": "Unique tool name without surrounding whitespace."
+                            },
+                            "description": {
+                              "type": "string"
+                            },
+                            "inputSchema": {
+                              "properties": {
+                                "type": {
+                                  "const": "object"
+                                }
+                              },
+                              "type": "object",
+                              "required": [
+                                "type"
+                              ]
+                            }
+                          },
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "inputSchema"
+                          ]
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "type": "object",
+                    "required": [
+                      "complete",
+                      "tools"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "type": "object",
+                "required": [
+                  "previous",
+                  "current"
+                ]
+              },
+              "example": {
+                "previous": {
+                  "complete": true,
+                  "tools": []
+                },
+                "current": {
+                  "complete": true,
+                  "tools": []
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Comparison completed successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "scope": {
+                      "const": "tool_interfaces"
+                    },
+                    "summary": {
+                      "properties": {
+                        "added": {
+                          "type": "integer",
+                          "minimum": 0.0
+                        },
+                        "removed": {
+                          "type": "integer",
+                          "minimum": 0.0
+                        },
+                        "retained": {
+                          "type": "integer",
+                          "minimum": 0.0
+                        },
+                        "modified": {
+                          "type": "integer",
+                          "minimum": 0.0
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "added",
+                        "removed",
+                        "retained",
+                        "modified"
+                      ]
+                    },
+                    "findings": {
+                      "items": {
+                        "oneOf": [
+                          {
+                            "properties": {
+                              "change_type": {
+                                "const": "added"
+                              },
+                              "previous": {
+                                "type": "null"
+                              },
+                              "current": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "change_type": {
+                                "const": "removed"
+                              },
+                              "previous": {
+                                "type": "string"
+                              },
+                              "current": {
+                                "type": "null"
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "change_type": {
+                                "const": "description_changed"
+                              },
+                              "previous": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "current": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "change_type": {
+                                "const": "input_schema_changed"
+                              },
+                              "previous": {
+                                "type": "object"
+                              },
+                              "current": {
+                                "type": "object"
+                              }
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "tool": {
+                            "type": "string"
+                          },
+                          "change_type": {
+                            "enum": [
+                              "added",
+                              "removed",
+                              "description_changed",
+                              "input_schema_changed"
+                            ]
+                          },
+                          "previous": {
+                            "type": [
+                              "string",
+                              "object",
+                              "null"
+                            ]
+                          },
+                          "current": {
+                            "type": [
+                              "string",
+                              "object",
+                              "null"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "type": "object",
+                        "required": [
+                          "tool",
+                          "change_type",
+                          "previous",
+                          "current"
+                        ]
+                      },
+                      "type": "array"
+                    },
+                    "retained_tools": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "downstream_impact": {
+                      "const": "unverified"
+                    },
+                    "runtime_behaviour": {
+                      "const": "unverified"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "scope",
+                    "summary",
+                    "findings",
+                    "retained_tools",
+                    "downstream_impact",
+                    "runtime_behaviour"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request, JSON, snapshot, or host.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "invalid_request",
+                            "invalid_json",
+                            "invalid_snapshot",
+                            "invalid_host"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Browser-origin requests are not supported.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "origin_not_allowed"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request exceeds the 2 MiB limit.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "request_too_large"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported media type or content encoding.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "unsupported_media_type",
+                            "unsupported_encoding"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "internal_error"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "message"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

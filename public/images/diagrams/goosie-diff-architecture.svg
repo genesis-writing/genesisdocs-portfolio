@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="400" viewBox="0 0 450 400" role="img" aria-labelledby="title desc">
+  <title id="title">Goosie Diff high-level architecture</title>
+  <desc id="desc">Two saved MCP tool inventories enter through either the command-line interface or the optional local REST API, described by an OpenAPI 3.1 contract. Both interfaces use shared validation, comparison, and reporting logic. The CLI provides text or JSON reports and the API returns JSON.</desc>
+  <style>
+    text { font-family: system-ui, sans-serif; font-size: 15px; fill: #182b49; text-anchor: middle; }
+    .frame { fill: #fff8f1; stroke: #d5dce6; }
+    .node { fill: #e4ecf8; stroke: #345d9d; }
+    .primary { fill: #345d9d; }
+    .primary-text { fill: #fff8f1; font-weight: 600; }
+    .primary-detail { fill: #fff8f1; font-size: 12px; }
+    .heading { font-weight: 600; }
+    .detail { font-size: 12px; fill: #52647b; }
+    .edge { fill: none; stroke: #345d9d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #fff8f1; }
+      .frame { fill: #101c30; stroke: #354963; }
+      .node { fill: #243b5c; stroke: #aec9ef; }
+      .primary { fill: #345d9d; }
+      .detail { fill: #b4c2d6; }
+      .edge { stroke: #aec9ef; }
+    }
+  </style>
+  <rect class="frame" x=".5" y=".5" width="449" height="399" rx="8"/>
+  <rect class="node" x="65" y="19" width="320" height="55" rx="6"/>
+  <text class="heading" x="225" y="41">Saved MCP tool inventories</text>
+  <text class="detail" x="225" y="59">Previous + current · JSON</text>
+  <path class="edge" d="M225 75V87H115V111M225 87H335V111M111 106l4 5 4-5M331 106l4 5 4-5"/>
+  <rect class="node" x="20" y="112" width="190" height="76" rx="6"/>
+  <rect class="node" x="240" y="112" width="190" height="76" rx="6"/>
+  <text class="heading" x="115" y="137">CLI</text>
+  <text class="detail" x="115" y="157">Command line</text>
+  <text class="detail" x="115" y="174">Text or JSON output</text>
+  <text class="heading" x="335" y="137">Local REST API</text>
+  <text class="detail" x="335" y="157">OpenAPI 3.1 contract</text>
+  <text class="detail" x="335" y="174">JSON output</text>
+  <path class="edge" d="M115 189V208H225V228M335 189V208H225M221 223l4 5 4-5"/>
+  <rect class="primary" x="65" y="229" width="320" height="59" rx="6"/>
+  <text class="primary-text" x="225" y="252">Shared comparison core</text>
+  <text class="primary-detail" x="225" y="273">Validation · comparison · reporting</text>
+  <path class="edge" d="M225 289V315M221 310l4 5 4-5"/>
+  <rect class="node" x="65" y="316" width="320" height="65" rx="6"/>
+  <text class="heading" x="225" y="341">Comparison report</text>
+  <text class="detail" x="225" y="362">Added · removed · retained · modified</text>
+</svg>

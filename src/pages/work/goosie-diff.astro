@@ -1,0 +1,25 @@
+
+---
+import { getEntry, render } from "astro:content";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+
+const entry = await getEntry("work", "goosie-diff");
+
+if (!entry) {
+  throw new Error("Goosie Diff case study entry not found.");
+}
+
+const { Content, headings } = await render(entry);
+---
+
+<CaseStudyLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  headings={headings}
+  toc={entry.data.toc}
+  updatedDate={entry.data.updatedDate}
+  projectType={entry.data.projectType}
+  technologies={entry.data.technologies}
+>
+  <Content />
+</CaseStudyLayout>

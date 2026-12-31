@@ -3,6 +3,7 @@
 import { getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
+const goosie = await getEntry("work", "goosie-diff");
 const kap = await getEntry("work", "kap");
 const crowrite = await getEntry("work", "crowrite");
 ---
@@ -18,6 +19,18 @@ const crowrite = await getEntry("work", "crowrite");
   </p>
 
   <div class="project-list">
+    {goosie && (
+      <article class="project-preview">
+        <p class="eyebrow">Documentation engineering</p>
+
+        <h2>
+          <a href="/work/goosie-diff/">{goosie.data.title}</a>
+        </h2>
+
+        <p>{goosie.data.description}</p>
+      </article>
+    )}
+
     {kap && (
       <article class="project-preview">
         <p class="eyebrow">Technical documentation</p>
