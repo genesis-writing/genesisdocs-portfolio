@@ -131,6 +131,14 @@ p {
   color: var(--color-muted);
 }
 
+/* Branded selection; preserve the system highlight in forced-colours mode. */
+@media (forced-colors: none) {
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+}
+
 /* Links and keyboard focus */
 
 a {
@@ -228,6 +236,11 @@ main {
   overflow-wrap: break-word;
 }
 
+/* Leave breathing room when following a table-of-contents or deep link. */
+.prose :is(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-block-start: var(--space-md);
+}
+
 .prose h2 {
   margin-top: var(--space-lg);
   margin-bottom: var(--space-sm);
@@ -263,6 +276,7 @@ main {
 }
 
 .prose :not(pre) > code {
+  overflow-wrap: anywhere;
   padding: 0.125em 0.3em;
   background: var(--color-code);
   border-radius: 0.25rem;
