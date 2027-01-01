@@ -72,6 +72,22 @@ import ThemeSelector from "./ThemeSelector.astro";
     flex-shrink: 0;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-emblem {
+      transition: transform 180ms ease-out;
+    }
+
+    .site-brand:focus-visible .brand-emblem {
+      transform: rotate(-8deg);
+    }
+
+    @media (hover: hover) {
+      .site-brand:hover .brand-emblem {
+        transform: rotate(-8deg);
+      }
+    }
+  }
+
   .brand-emblem img {
     display: block;
     width: 36px;

@@ -32,4 +32,20 @@
   svg {
     flex-shrink: 0;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      transition: transform 180ms ease-out;
+    }
+
+    a:focus-visible svg {
+      transform: translateY(-3px);
+    }
+
+    @media (hover: hover) {
+      a:hover svg {
+        transform: translateY(-3px);
+      }
+    }
+  }
 </style>
