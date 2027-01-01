@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import callouts from './src/plugins/callouts.mjs';
+import copyCode from './src/plugins/copy-code.mjs';
 
 export default defineConfig({
   site: 'https://portfolio.genesisdocs.workers.dev',
@@ -17,7 +18,7 @@ export default defineConfig({
       features: {
         directive: true,
       },
-      mdastPlugins: [callouts],
+      mdastPlugins: [callouts, copyCode],
     }),
     shikiConfig: {
       themes: {
