@@ -49,6 +49,17 @@ Genesis Docs is live and maintained as an ongoing personal project.
 
 I'd like to use future projects and experiments to learn more about taxonomy, metadata, knowledge architecture, and how we can structure information for both people and AI agents.
 
+## Security maintenance
+
+- Install the locked dependency graph with `pnpm install --frozen-lockfile`.
+- Run `pnpm audit` periodically and after dependency changes. Review build and development dependencies as well as site dependencies.
+- Verify changes with `pnpm build` and `pnpm exec wrangler dev --local` before merging.
+- Review GitHub Dependabot alerts and secret scanning independently of the local audit.
+
+Astro generates resource restrictions and script/style hashes for the built HTML. Cloudflare applies additional response headers from `public/_headers`, including frame-embedding protection. When adding external resources or changing browser scripts, check the policy against the built site.
+
+The narrow Miniflare `ws` override in `pnpm-workspace.yaml` is temporary. Remove it when the upstream dependency resolves a patched version, then regenerate the lockfile and rerun the audit.
+
 ## Copyright
 
 © 2026 Genesis. All rights reserved.
