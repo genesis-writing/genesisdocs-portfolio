@@ -93,7 +93,16 @@ const socialImageAlt =
 
     <Footer />
 
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6cf36e773fd2459b9f2d46c8dc789ec5"}'></script><!-- End Cloudflare Web Analytics -->
-    
+    <script>
+      // Static builds can be served from localhost or preview URLs.
+      // Only the actual production origin should send analytics.
+      if (window.location.origin === new URL(import.meta.env.SITE).origin) {
+        const beacon = document.createElement("script");
+        beacon.type = "module";
+        beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        beacon.dataset.cfBeacon = '{"token": "6cf36e773fd2459b9f2d46c8dc789ec5"}';
+        document.body.appendChild(beacon);
+      }
+    </script>
   </body>
 </html>
