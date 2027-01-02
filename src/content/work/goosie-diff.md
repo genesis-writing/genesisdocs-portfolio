@@ -16,7 +16,7 @@ technologies:
 
 *Small tool. Sharp eye.*
 
-[GitHub](https://github.com/genesis-writing/goosie-diff) · [PyPI](https://pypi.org/project/goosie-diff/) · [REST API documentation](https://github.com/genesis-writing/goosie-diff/blob/v0.1.1/docs/api.md)
+[GitHub](https://github.com/genesis-writing/goosie-diff) · [PyPI](https://pypi.org/project/goosie-diff/) · [Latest release](https://github.com/genesis-writing/goosie-diff/releases/latest) · [REST API documentation](https://github.com/genesis-writing/goosie-diff/blob/main/docs/api.md)
 
 ## Why I created it
 
@@ -57,10 +57,10 @@ The project includes human-readable developer documentation and a machine-readab
 
 | Documentation | Description |
 |---|---|
-| [REST API](https://github.com/genesis-writing/goosie-diff/blob/v0.1.1/docs/api.md) | Installation, requests, responses, error codes, and examples. |
-| [CLI reference](https://github.com/genesis-writing/goosie-diff/blob/v0.1.1/docs/cli.md) | Command syntax, output formats, and exit codes. |
-| [Snapshots and reports](https://github.com/genesis-writing/goosie-diff/blob/v0.1.1/docs/snapshots-and-reports.md) | Supported data structures and comparison behaviour. |
-| [Contributor guide](https://github.com/genesis-writing/goosie-diff/blob/v0.1.1/CONTRIBUTING.md) | Development environment, testing, and verification. |
+| [REST API](https://github.com/genesis-writing/goosie-diff/blob/main/docs/api.md) | Installation, requests, responses, error codes, and examples. |
+| [CLI reference](https://github.com/genesis-writing/goosie-diff/blob/main/docs/cli.md) | Command syntax, output formats, and exit codes. |
+| [Snapshots and reports](https://github.com/genesis-writing/goosie-diff/blob/main/docs/snapshots-and-reports.md) | Supported data structures and comparison behaviour. |
+| [Contributor guide](https://github.com/genesis-writing/goosie-diff/blob/main/CONTRIBUTING.md) | Development environment, testing, and verification. |
 
 ### REST API example
 
@@ -104,7 +104,9 @@ AI drafted the technical documentation. I contributed through guided documentati
 
 [View the OpenAPI 3.1 contract](/downloads/goosie-diff-openapi-0.1.1.json) · <a href="/downloads/goosie-diff-openapi-0.1.1.json" download>Download JSON</a>
 
-The documentation samples and static contract export correspond to Goosie Diff v0.1.1. The project repository contains the maintained documentation.
+:::note
+The example and downloadable OpenAPI contract are preserved from Goosie Diff v0.1.1. For current documentation, see the project repository.
+:::
 
 ## Testing with MCP
 
@@ -141,7 +143,7 @@ The release workflow included:
 
 The v0.1.1 release workflow passed all 95 automated tests against the designated release wheel. I also installed the published package in a fresh virtual environment to verify its installation and CLI availability.
 
-[View the v0.1.1 release](https://github.com/genesis-writing/goosie-diff/releases/tag/v0.1.1).
+[View the historical v0.1.1 release](https://github.com/genesis-writing/goosie-diff/releases/tag/v0.1.1). For the current release and installation instructions, see [GitHub Releases](https://github.com/genesis-writing/goosie-diff/releases/latest) and [PyPI](https://pypi.org/project/goosie-diff/).
 
 ## What I learned
 
