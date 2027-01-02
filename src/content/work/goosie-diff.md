@@ -104,7 +104,9 @@ AI drafted the technical documentation. I contributed through guided documentati
 
 [View the OpenAPI 3.1 contract](/downloads/goosie-diff-openapi-0.1.1.json) · <a href="/downloads/goosie-diff-openapi-0.1.1.json" download>Download JSON</a>
 
+:::note
 The example and downloadable OpenAPI contract are preserved from Goosie Diff v0.1.1. For current documentation, see the project repository.
+:::
 
 ## Testing with MCP
 
